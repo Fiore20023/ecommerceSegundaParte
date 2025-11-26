@@ -1,0 +1,154 @@
+/* Estilos generales y responsive */
+:root {
+    --primary-color: whitesmoke;
+    --secondary-color: #f4f4f4;
+    --accent-color: red;
+}
+
+/* Logo tamaño ajustado */
+#logo img {
+    max-width: 220px;
+    height: auto;
+    display: block;
+}
+
+#logo {
+    background: transparent;
+}
+
+
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin: 0;
+    color: rgb(14, 9, 154);
+    padding: 0;
+    box-sizing: border-box;
+    background-color: rgb(245, 245, 245);
+}
+
+header {
+    background-color: #f4f4f4;
+    background-image:
+        linear-gradient(rgba(220,220,220,0.4), rgba(220,220,220,0.4)),
+        url('../images/fondoMenu.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    padding: 1rem;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#logo a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+#barra-busqueda form {
+    display: flex;
+}
+
+#barra-busqueda input[type="text"] {
+    padding: 0.5rem;
+    border: none;
+    border-radius: 5px 0 0 5px;
+}
+
+#barra-busqueda button {
+    padding: 0.5rem;
+    border: none;
+    background-color: #d32f2f;
+    color: white;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+}
+
+#boton-carrito a {
+    color: white;
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+nav {
+    margin-top: 1rem;
+}
+
+.header-container {
+    background: transparent;
+    border-radius: 10px;
+}
+
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li a {
+    color: #fff;
+    background: rgba(100,100,100,0.7);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    display: block;
+}
+
+nav ul li a:hover {
+    background-color: var(--accent-color);
+}
+
+main {
+    padding: 1rem;
+}
+
+footer {
+    background: rgba(100,100,100,0.7);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+    }
+
+    #barra-busqueda {
+        margin: 1rem 0;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: rgb(14, 9, 154);
+}
+
+/* Cart modal styles */
+.cart-modal { position: fixed; inset: 0; display:flex; align-items:flex-start; justify-content:center; z-index:1000; }
+.cart-modal.hidden { display:none; }
+.cart-modal-backdrop { position: absolute; inset:0; background:rgba(0,0,0,0.4); }
+.cart-modal-content { position: relative; margin-top:5rem; background:white; width:90%; max-width:800px; border-radius:8px; padding:1rem; box-shadow:0 10px 30px rgba(0,0,0,0.2); z-index:1001; }
+.cart-close { position:absolute; right:1rem; top:0.5rem; border:none; background:transparent; font-size:1.5rem; cursor:pointer; }
+.cart-item { display:flex; gap:0.5rem; align-items:center; padding:0.5rem 0; border-bottom:1px solid #eee; }
+.cart-item img { border-radius:4px; }
+
+/* Toast */
+.spa-toast { position: fixed; right: 1rem; bottom: 1rem; background: #222; color: #fff; padding: 0.6rem 1rem; border-radius:6px; opacity:0; transform: translateY(10px); transition: all 250ms ease; z-index:1100; }
+.spa-toast.show { opacity: 1; transform: translateY(0); }
